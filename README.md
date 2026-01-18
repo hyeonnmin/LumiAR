@@ -5,6 +5,8 @@
 
 > 사용자로부터 입력받은 이미지 또는 영상을 기반으로 3D Gaussian Splatting과 Poisson Surface Reconstruction을 활용해 3D 객체를 복원하고, 이를 AR 환경에서 시각화하는 서비스입니다.
 
+---
+
 ## 2. Project Overview
 
 > ### 본 프로젝트는 누구나 쉽게 3D 객체를 생성하고 이를 AR 환경에 배치할 수 있도록 지원하는 앱 서비스입니다.
@@ -14,6 +16,8 @@
 > 생성된 3D 에셋은 클라이언트 앱에서 불러와 AR 환경에 배치하고 시각적으로 확인할 수 있습니다.
 > 
 > 본 서비스를 통해 사용자는 별도의 3D 모델링 지식 없이도 3D 콘텐츠를 활용할 수 있으며, 전자상거래, 인테리어 등 다양한 상황에서 활용 가능합니다.
+
+---
 
 ## 3. My Role & Contributions
 
@@ -31,13 +35,13 @@
 > 
 > - 실제 환경 스케일에 맞춘 오브젝트 정렬 및 인터렉션 구현
 
+---
+
 ## 4. Technical Pipeline
 
 <img width="5490" height="801" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/32eeaae2-e4e8-4dd4-b621-9e8b38db03ce" />
 
 > ### Input
->
-> ---
 > 
 > User Images / Videos
 > 
@@ -47,10 +51,9 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/a22a4cca-95fe-4810-b661-72d0cd478c2a" />
 > </details>
 
+---
 
 > ### Segmentation
->
-> ---
 > 
 > Object Segmentation (SAM2)
 > 
@@ -60,10 +63,10 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/93bec755-5051-420f-b54c-84626682b7fb" />
 > </details>
 
+---
+
 > ### SfM
 >
-> ---
-> 
 > Structure-from-Motion (COLMAP)
 > 
 > - 다중 시전 이미지로부터 카메라 포즈와 sparse point cloud를 추정한다.
@@ -72,10 +75,10 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/69d6b523-d0bc-4a1b-9097-b50b6da03b53" />
 > </details>
 
+---
+
 > ### 3DGS
 >
-> ---
-> 
 > 3D Gaussian Splatting Training
 > 
 > - SfM 결과를 기반으로 point-based 표현을 학습하여 외형 정보를 복원한다.
@@ -84,10 +87,10 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/cc32dc67-3c2d-42d0-937c-4cdabb4b8ff1" />
 > </details>
 
+---
+
 > ### Noise Removal
 >
-> ---
-> 
 > kNN-based Outlier Filtering
 > 
 > - 학습 결과에 포함된 노이즈 포인트를 제거한다.
@@ -96,10 +99,10 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/e315f882-4a39-467d-9af3-74a9c6e83c06" />
 > </details>
 
+---
+
 > ### Surface Reconstruction
 >
-> ---
-> 
 > Poisson Surface Reconstruction
 > 
 > - 필터링된 포인트를 기반으로 연속적인 surface mesh를 복원한다.
@@ -108,10 +111,10 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/f95a7757-f278-4139-8aa5-d535720e35f5" />
 > </details>
 
+---
+
 > ### AR Visulization
 >
-> ---
-> 
 > AR Visualization
 > 
 > - Surface Mesh를 이용해 geometry 및 occlusion을 처리한다.
@@ -121,12 +124,12 @@
 > <img width="500" alt="Untitled diagram-2026-01-08-120806" src="https://github.com/user-attachments/assets/63c37f43-5231-4960-93c4-e342e9d221b8" />
 > </details>
 
+---
+
 ## 5. Key Techniques & Challenges
 
 > ### 5.1 Background Noise Problem in 3D Gaussian Splatting
 >
-> ---
-> 
 > ### Problem
 > 
 > 물체만 Segmentation(SAM2)된 이미지를 사용해 3D Gaussian Splatting을 학습하면, 배경이 검정색으로 처리됩니다.
@@ -150,10 +153,10 @@
 > - 배경 노이즈 제거로 3DGS 렌더링 품질 향상
 > - AR 환경에서 깨끗한 실루엣 확보 
 
+---
+
 > ### 5.2 Geometry Absence Problem for AR Interaction
 >
-> ---
-> 
 > ### Problem
 > 
 > 3D Gaussian Splatting은 Point-based Rendering 방식이기 때문에 실제 기하 정보(Geometry)가 존재하지 않습니다.
@@ -183,10 +186,10 @@
 >
 > - 실제 AR 환경에서 충돌 및 상호작용 가능
 
+---
+
 > ### 5.3 Android Device Compatibility Issue in Unity 3DGS Renderer
 >
-> ---
-> 
 > ### Problem
 > 
 > Unity용 3D Gaussian Splatting 오픈소스 렌더러를 사용했지만:
@@ -206,11 +209,17 @@
 > - Android 기기에서도 안정적인 3DGS 렌더링 달성
 > - 장시간 실행 시에도 Gaussian 소실 현상 제거
 
+---
+
 ## 6. System Architecture
+
+---
 
 ## 7. Demo & Results
 
 > https://youtu.be/epArdaDE6Kc
+
+---
 
 ## 8. Tech Stack & Tools
 
