@@ -223,4 +223,24 @@
 
 ## 8. Tech Stack & Tools
 
+> ### Core Technologies
+> - 3D Gaussian Splatting – Image-based 3D reconstruction
+> - Poisson Surface Reconstruction – Surface mesh generation
+> - Structure-from-Motion (COLMAP) – Camera pose estimation & sparse geometry
+> - SAM2 – Object segmentation
+
+> ### Programming & Frameworks
+> - Python – Reconstruction pipeline, Poisson meshing, kNN-based noise removal
+> - Unity – AR application development
+> - Unity AR Foundation – AR rendering & interaction
+
+> ### Rendering
+> - Unity URP (Vulkan / DirectX12) – Mobile AR rendering pipeline
+
+> ### Tools & Libraries
+> - Open3D – Point cloud processing
+> - COLMAP – SfM reconstruction
+> - PyTorch – 3DGS training
+> - ffmpeg – Video frame extraction
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=BDBDC8&height=150&section=footer" />
